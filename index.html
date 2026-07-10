@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>King Pizza Stenlille — Frisklavet pizza, kebab & burger | Stationsvej 4</title>
+<meta name="description" content="King Pizza i Stenlille — frisklavede pizzaer, durum, burgere og grillretter til afhentning. Stationsvej 4, 4295 Stenlille. Åbent alle dage fra kl. 12.">
+<style>
+:root{
+  --bg:#141210;
+  --bg2:#1d1a17;
+  --card:#242019;
+  --card-hi:#2c271f;
+  --line:#3a332a;
+  --text:#f2ece1;
+  --muted:#b3a894;
+  --red:#d43a2f;
+  --red-hi:#e8574c;
+  --gold:#e5b45a;
+  --gold-dim:#a97f35;
+  --green:#5fbf7a;
+  --radius:14px;
+  --font:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;
+  --serif:"Palatino","Georgia",serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+a{color:var(--gold);text-decoration:none}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.15}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+
+/* ---------- nav ---------- */
+nav{position:sticky;top:0;z-index:50;background:rgba(20,18,16,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:1.25rem;font-weight:700;color:var(--text);letter-spacing:.5px}
+.brand .crown{width:26px;height:26px;flex:0 0 auto}
+.nav-links{display:flex;gap:26px;align-items:center}
+.nav-links a{color:var(--muted);font-size:.92rem;font-weight:600;letter-spacing:.3px;transition:color .15s}
+.nav-links a:hover{color:var(--text)}
+.btn{display:inline-block;padding:11px 22px;border-radius:999px;font-weight:700;font-size:.95rem;letter-spacing:.3px;transition:transform .12s,box-shadow .12s;cursor:pointer;border:none}
+.btn-red{background:linear-gradient(135deg,var(--red),#b12a20);color:#fff;box-shadow:0 4px 18px rgba(212,58,47,.35)}
+.btn-red:hover{transform:translateY(-1px);box-shadow:0 6px 22px rgba(212,58,47,.5)}
+.btn-ghost{background:transparent;color:var(--text);border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:var(--gold-dim);color:var(--gold)}
+.nav-cta{padding:9px 18px;font-size:.88rem}
+@media(max-width:720px){.nav-links a:not(.btn){display:none}}
+
+/* ---------- hero ---------- */
+header{position:relative;overflow:hidden;background:
+  radial-gradient(1000px 500px at 75% -10%,rgba(212,58,47,.16),transparent 60%),
+  radial-gradient(700px 400px at 15% 110%,rgba(229,180,90,.10),transparent 60%),
+  var(--bg2)}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:84px 0 90px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(229,180,90,.12);border:1px solid rgba(229,180,90,.35);color:var(--gold);font-size:.8rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:7px 16px;border-radius:999px;margin-bottom:22px}
+.hero h1{font-size:clamp(2.4rem,5.5vw,3.9rem);margin-bottom:18px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p.lead{color:var(--muted);font-size:1.12rem;max-width:46ch;margin-bottom:32px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:34px}
+.open-pill{display:inline-flex;align-items:center;gap:9px;font-size:.92rem;color:var(--muted);background:var(--card);border:1px solid var(--line);padding:9px 18px;border-radius:999px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+.dot.closed{background:var(--red-hi);box-shadow:0 0 8px var(--red-hi)}
+.hero-art{display:flex;justify-content:center}
+.hero-art svg{width:min(360px,100%);height:auto;filter:drop-shadow(0 24px 50px rgba(0,0,0,.5))}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding:56px 0 60px;text-align:center}.hero p.lead{margin:0 auto 30px}.hero-ctas{justify-content:center}.hero-art{order:-1}.hero-art svg{width:200px}}
+
+/* ---------- info strip ---------- */
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg)}
+.strip-inner{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line)}
+.strip-cell{background:var(--bg);padding:22px 26px;display:flex;gap:14px;align-items:center}
+.strip-cell .ico{font-size:1.5rem}
+.strip-cell b{display:block;font-size:.95rem}
+.strip-cell span{color:var(--muted);font-size:.85rem}
+@media(max-width:720px){.strip-inner{grid-template-columns:1fr}}
+
+/* ---------- sections ---------- */
+section{padding:76px 0}
+.sec-head{text-align:center;margin-bottom:44px}
+.sec-head .kicker{color:var(--gold);font-size:.8rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;display:block;margin-bottom:10px}
+.sec-head h2{font-size:clamp(1.8rem,3.5vw,2.5rem)}
+.sec-head p{color:var(--muted);max-width:56ch;margin:12px auto 0}
+
+/* ---------- menu ---------- */
+#menu{background:var(--bg2)}
+.menu-tools{position:sticky;top:62px;z-index:40;background:var(--bg2);padding:12px 0 14px;margin-bottom:30px;border-bottom:1px solid var(--line)}
+.menu-search{width:100%;max-width:420px;display:block;margin:0 auto 14px;background:var(--card);border:1px solid var(--line);color:var(--text);font:inherit;font-size:.95rem;padding:11px 18px;border-radius:999px;outline:none}
+.menu-search:focus{border-color:var(--gold-dim)}
+.menu-search::placeholder{color:var(--muted)}
+.cat-nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;justify-content:safe center}
+.cat-nav::-webkit-scrollbar{display:none}
+.cat-chip{flex:0 0 auto;background:var(--card);border:1px solid var(--line);color:var(--muted);font:inherit;font-size:.84rem;font-weight:600;padding:8px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:all .15s}
+.cat-chip:hover{color:var(--text);border-color:var(--gold-dim)}
+.cat-chip.active{background:var(--red);border-color:var(--red);color:#fff}
+.menu-cat{margin-bottom:46px;scroll-margin-top:190px}
+.menu-cat h3{font-size:1.45rem;margin-bottom:4px;color:var(--gold)}
+.menu-cat .cat-note{color:var(--muted);font-size:.88rem;margin-bottom:18px}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:720px){.menu-grid{grid-template-columns:1fr}}
+.dish{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;display:flex;justify-content:space-between;gap:14px;transition:border-color .15s,background .15s}
+.dish:hover{border-color:var(--gold-dim);background:var(--card-hi)}
+.dish .d-name{font-weight:700;font-size:.98rem}
+.dish .d-name .num{color:var(--gold-dim);font-weight:600;margin-right:7px;font-size:.85rem}
+.dish .d-desc{color:var(--muted);font-size:.85rem;margin-top:3px}
+.dish .d-price{font-weight:700;color:var(--gold);white-space:nowrap;font-size:.98rem}
+.menu-empty{text-align:center;color:var(--muted);padding:40px 0;display:none}
+
+/* ---------- about ---------- */
+.about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:820px){.about-grid{grid-template-columns:1fr}}
+.about-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;text-align:center}
+.about-card .big{font-size:2.2rem;margin-bottom:12px;display:block}
+.about-card h3{font-size:1.15rem;margin-bottom:8px}
+.about-card p{color:var(--muted);font-size:.92rem}
+
+/* ---------- hours & contact ---------- */
+#kontakt{background:var(--bg2)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+@media(max-width:820px){.contact-grid{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:32px}
+.panel h3{font-size:1.3rem;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.hours-row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px dashed var(--line);font-size:.96rem}
+.hours-row:last-child{border-bottom:none}
+.hours-row .day{color:var(--muted)}
+.hours-row.today{color:var(--gold);font-weight:700}
+.hours-row.today .day{color:var(--gold)}
+.contact-line{display:flex;gap:14px;align-items:flex-start;padding:12px 0;font-size:.96rem}
+.contact-line .ico{font-size:1.2rem;flex:0 0 auto}
+.contact-line span{color:var(--muted);display:block;font-size:.85rem}
+.map-link{display:inline-block;margin-top:16px}
+
+/* ---------- order cta ---------- */
+.order-banner{background:linear-gradient(135deg,#8f1f16,var(--red) 55%,#e0663a);border-radius:20px;padding:52px 40px;text-align:center;box-shadow:0 20px 60px rgba(212,58,47,.25)}
+.order-banner h2{font-size:clamp(1.6rem,3vw,2.2rem);color:#fff;margin-bottom:10px}
+.order-banner p{color:rgba(255,255,255,.85);margin-bottom:26px}
+.order-banner .btn{background:#fff;color:var(--red);box-shadow:0 4px 18px rgba(0,0,0,.25)}
+.order-banner .btn:hover{transform:translateY(-1px)}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:.85rem}
+.foot-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.foot-inner .brand{font-size:1.05rem}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand">
+      <svg class="crown" viewBox="0 0 24 24" fill="none"><path d="M3 8l4 4 5-6 5 6 4-4v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8z" fill="#e5b45a"/><circle cx="3" cy="7" r="1.6" fill="#e5b45a"/><circle cx="12" cy="5" r="1.6" fill="#e5b45a"/><circle cx="21" cy="7" r="1.6" fill="#e5b45a"/></svg>
+      King Pizza
+    </a>
+    <div class="nav-links">
+      <a href="#menu">Menukort</a>
+      <a href="#om">Om os</a>
+      <a href="#kontakt">Åbningstider & kontakt</a>
+      <a class="btn btn-red nav-cta" href="https://www.meal4u.dk/restaurants/4295-stenlille/797/king-pizza" target="_blank" rel="noopener">Bestil online</a>
+    </div>
+  </div>
+</nav>
+
+<header id="top">
+  <div class="wrap hero">
+    <div>
+      <span class="hero-badge">👑 Stenlilles pizzakonge</span>
+      <h1>Frisklavet pizza,<br>bagt med <em>kærlighed</em></h1>
+      <p class="lead">Sprøde bunde, friske råvarer og generøst fyld — pizza, durum, burgere og grillretter klar til afhentning på Stationsvej, lige ved stationen i Stenlille.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-red" href="https://www.meal4u.dk/restaurants/4295-stenlille/797/king-pizza" target="_blank" rel="noopener">Bestil online nu</a>
+        <a class="btn btn-ghost" href="#menu">Se menukortet</a>
+      </div>
+      <span class="open-pill" id="openPill"><span class="dot" id="openDot"></span><span id="openText">Åbent i dag 12:00–20:30</span></span>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <radialGradient id="crust" cx="50%" cy="45%" r="55%">
+            <stop offset="0%" stop-color="#f0c169"/><stop offset="78%" stop-color="#e3a94f"/><stop offset="100%" stop-color="#b97a2e"/>
+          </radialGradient>
+          <radialGradient id="sauce" cx="50%" cy="45%" r="52%">
+            <stop offset="0%" stop-color="#e05a37"/><stop offset="100%" stop-color="#c23a24"/>
+          </radialGradient>
+          <radialGradient id="cheese" cx="50%" cy="45%" r="52%">
+            <stop offset="0%" stop-color="#f7dd8f"/><stop offset="100%" stop-color="#eec25d"/>
+          </radialGradient>
+        </defs>
+        <circle cx="160" cy="170" r="138" fill="url(#crust)"/>
+        <circle cx="160" cy="170" r="118" fill="url(#sauce)"/>
+        <circle cx="160" cy="170" r="110" fill="url(#cheese)"/>
+        <g fill="#d43a2f">
+          <circle cx="120" cy="130" r="17"/><circle cx="205" cy="120" r="17"/><circle cx="160" cy="185" r="17"/>
+          <circle cx="103" cy="205" r="17"/><circle cx="222" cy="205" r="17"/><circle cx="160" cy="252" r="14"/>
+        </g>
+        <g fill="#b12a20" opacity=".55">
+          <circle cx="115" cy="126" r="5"/><circle cx="210" cy="116" r="5"/><circle cx="165" cy="181" r="5"/>
+          <circle cx="98" cy="201" r="5"/><circle cx="227" cy="201" r="5"/>
+        </g>
+        <g fill="#3d7a3d">
+          <path d="M140 150c6-8 16-8 20 0-8 4-14 4-20 0z"/><path d="M188 165c6-8 16-8 20 0-8 4-14 4-20 0z"/>
+          <path d="M120 235c6-8 16-8 20 0-8 4-14 4-20 0z"/><path d="M195 240c6-8 16-8 20 0-8 4-14 4-20 0z"/>
+        </g>
+        <g transform="translate(160 34)">
+          <path d="M-46 6 L-30 24 L0 -8 L30 24 L46 6 L40 46 L-40 46 Z" fill="#e5b45a" stroke="#a97f35" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="-46" cy="2" r="7" fill="#e5b45a" stroke="#a97f35" stroke-width="3"/>
+          <circle cx="0" cy="-12" r="7" fill="#e5b45a" stroke="#a97f35" stroke-width="3"/>
+          <circle cx="46" cy="2" r="7" fill="#e5b45a" stroke="#a97f35" stroke-width="3"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="strip">
+    <div class="wrap strip-inner">
+      <div class="strip-cell"><span class="ico">📍</span><div><b>Stationsvej 4, 4295 Stenlille</b><span>Lige ved Stenlille Station</span></div></div>
+      <div class="strip-cell"><span class="ico">🕐</span><div><b>Åbent alle dage fra kl. 12</b><span>Man–tors & søn til 20:30 · fre–lør til 21:00</span></div></div>
+      <div class="strip-cell"><span class="ico">🥡</span><div><b>Takeaway & afhentning</b><span>Bestil online — maden er klar når du kommer</span></div></div>
+    </div>
+  </div>
+</header>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Menukort</span>
+      <h2>Der er noget for enhver smag</h2>
+      <p>Over 100 retter — klassiske og specielle pizzaer, indbagte, durum, burgere, pasta, salater og børnemenuer. Alle priser er afhentningspriser.</p>
+    </div>
+    <div class="menu-tools">
+      <input type="search" class="menu-search" id="menuSearch" placeholder="Søg i menuen — fx kebab, hawaii, durum …">
+      <div class="cat-nav" id="catNav"></div>
+    </div>
+    <div id="menuList"></div>
+    <p class="menu-empty" id="menuEmpty">Ingen retter matcher din søgning 🍕</p>
+  </div>
+</section>
+
+<section id="om">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Om os</span>
+      <h2>Din lokale takeaway i Stenlille</h2>
+      <p>Hos King Pizza laver vi mad med god smag — hver dag, helt fra bunden.</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-card"><span class="big">🍕</span><h3>Frisklavet hver dag</h3><p>Dejen hviler, saucen simrer og grøntsagerne snittes friske. Din pizza bages først, når du bestiller.</p></div>
+      <div class="about-card"><span class="big">🏠</span><h3>Hjemmelavet</h3><p>Hjemmebagte pitabrød, hjemmerullede durum og sandwich på eget brød — det kan smages.</p></div>
+      <div class="about-card"><span class="big">⚡</span><h3>Nem online bestilling</h3><p>Bestil og betal online via Meal4U — med kort, Google Pay eller i appen — og hent uden ventetid.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Praktisk</span>
+      <h2>Åbningstider & kontakt</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="panel">
+        <h3>🕐 Åbningstider</h3>
+        <div id="hoursTable"></div>
+      </div>
+      <div class="panel">
+        <h3>📍 Find os</h3>
+        <div class="contact-line"><span class="ico">🏠</span><div><b>King Pizza</b><span>Stationsvej 4, 4295 Stenlille</span></div></div>
+        <div class="contact-line"><span class="ico">🚆</span><div><b>Lige ved stationen</b><span>2 minutters gang fra Stenlille Station</span></div></div>
+        <!-- TODO: indsæt rigtigt telefonnummer fra ejeren — ikke fundet offentligt -->
+        <div class="contact-line"><span class="ico">📞</span><div><b>Telefon: (afventer ejer)</b><span>Ring og bestil til afhentning</span></div></div>
+        <a class="btn btn-ghost map-link" href="https://maps.google.com/?q=King+Pizza,+Stationsvej+4,+4295+Stenlille" target="_blank" rel="noopener">Åbn i Google Maps →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="order-banner">
+      <h2>Sulten? Kongen har åbent 🍕👑</h2>
+      <p>Bestil online nu — så står maden klar, når du henter den.</p>
+      <a class="btn" href="https://www.meal4u.dk/restaurants/4295-stenlille/797/king-pizza" target="_blank" rel="noopener">Bestil hos King Pizza</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span class="brand">👑 King Pizza</span>
+    <span>Stationsvej 4 · 4295 Stenlille · CVR 45688429</span>
+    <span>© <span id="year"></span> King Pizza Stenlille</span>
+  </div>
+</footer>
+
+<script>
+/* ================= MENU DATA ================= */
+const MENU=[
+ {cat:"Klassisk pizza",note:"Alle pizzaer med tomat og ost",items:[
+  ["1","Margherita","tomat, ost",75],
+  ["2","Vesuvio","tomat, ost, skinke",85],
+  ["3","Capricciosa","tomat, ost, skinke, champignon",88],
+  ["4","Hawaii","tomat, ost, skinke, ananas",88],
+  ["5","Musi","tomat, ost, skinke, pepperoni, bacon",90],
+  ["6","Italiana","tomat, ost, kødsauce",85],
+  ["7","Hakan","tomat, ost, pepperoni, bacon, cocktailpølser, kebab",105],
+  ["8","Vegetariana","tomat, ost, champignon, paprika, løg, oliven",90],
+  ["9","Lene","tomat, ost, pepperoni",85],
+  ["10","Mickey","tomat, ost, champignon, ananas, bacon, gorgonzola",95],
+  ["11","Rimini","tomat, ost, hakket oksekød, chili",85],
+  ["12","Nour","tomat, ost, champignon, kebab, løg, chili",95],
+  ["13","Euro Pizza","tomat, ost, skinke, champignon, ananas, pepperoni",95],
+  ["14","Roma","tomat, ost, pepperoni, kebab, gorgonzola",95],
+  ["15","Feyzo","tomat, ost, ananas, pepperoni, kylling",93],
+  ["16","Stenlille","tomat, ost, kebab, bearnaisesauce",94],
+  ["17","Stenlille Special","tomat, ost, champignon, kebab, løg, pommes frites, dressing",110],
+  ["18","Barbeque","tomat, paprika, løg, kylling, mozzarella, BBQ-sauce",105],
+  ["19","Ost Pizza","tomat, gorgonzola, mozzarella, fetaost",90],
+  ["20","Græsk Special","tomat, ost, paprika, løg, oliven, hakket oksekød, chili, fetaost, hvidløgsolie",110],
+  ["21","Grill Pizza","tomat, ost, champignon, bacon, kebab, paprika, løg, chili, kylling, hvidløgsolie",110],
+  ["22","Havi","tomat, ost, skinke, pepperoni, kebab, bearnaisesauce, jalapeños",110]
+ ]},
+ {cat:"Indbagt pizza",note:"",items:[
+  ["28","Ufe","tomat, ost, skinke, kebab, dressing, fettuccine",125],
+  ["29","Calzone","tomat, ost, skinke",96],
+  ["30","Calzone Special","tomat, ost, skinke, kødsauce, fettuccine",106],
+  ["31","Stenlille Mix","tomat, ost, skinke, champignon, kebab, løg, dressing, hvidløgsolie, jalapeños",115]
+ ]},
+ {cat:"Salatpizza",note:"",items:[
+  ["32","Kebab","tomat, ost, kebab, dressing, salat, agurk",92],
+  ["33","Kylling","tomat, ost, kylling, dressing, salat, agurk",92],
+  ["34","Skinke","tomat, ost, skinke, dressing, salat, agurk",92],
+  ["35","Falafel","tomat, ost, dressing, falafel, salat, agurk",92],
+  ["37","Kebab, skinke & kylling","tomat, ost, skinke, kebab, kylling, dressing, salat, agurk",102]
+ ]},
+ {cat:"Mexicansk pizza",note:"",items:[
+  ["39","Mexicana","tomat, ost, kebab, løg, jalapeños, tacosauce",104],
+  ["40","Pompia","tomat, ost, paprika, kylling, tacosauce",104],
+  ["41","Acapulco","tomat, ost, champignon, kødsauce, løg, hvidløgsolie, jalapeños, tacosauce",109],
+  ["42","Adios","tomat, ost, champignon, bacon, kebab, løg, chili, hvidløgsolie, jalapeños, tacosauce",109],
+  ["43","Nazco","tomat, ost, skinke, champignon, pepperoni, paprika, jalapeños, tacosauce",109]
+ ]},
+ {cat:"Pizza speciale",note:"",items:[
+  ["44","Apollo","tomat, ost, parmaskinke, kartofler, rucola, pesto",107],
+  ["45","Muro","tomat, ost, champignon, kebab, løg, rucola, pesto, tomatskiver",107],
+  ["47","Zeus","tomat, pepperoni, bacon, cocktailpølser, mozzarella, parmaskinke, rucola, pesto",107],
+  ["51","Athena","tomat, ost, champignon, gorgonzola, parmaskinke",107]
+ ]},
+ {cat:"Nachos pizza",note:"",items:[
+  ["142","Nachos Kebab","tomat, ost, champignon, kebab, løg, nachos, salsa, guacamole, creme fraiche, ekstra ost",109],
+  ["143","Nachos Kylling","champignon, løg, kylling, nachos, salsa, guacamole, creme fraiche, ekstra ost",109],
+  ["144","Nachos Falafel","champignon, løg, nachos, salsa, creme fraiche, ekstra ost, falafel",109]
+ ]},
+ {cat:"Burgere",note:"Serveres med pommes frites",items:[
+  ["58","Crispy Chicken Burger","tomat, løg, dressing, jalapeños, guacamole, agurk, salsa",125],
+  ["59","Stenlille BBQ Burger (200 g)","tomat, BBQ-sauce, salat, agurk, rødløg",120],
+  ["60","Bacon Ost Burger (200 g)","tomat, BBQ-sauce, salat, agurk, rødløg",136],
+  ["61","Bacon Ost Burger (400 g)","tomat, BBQ-sauce, salat, agurk, rødløg",156]
+ ]},
+ {cat:"Durum & pita",note:"Hjemmerullede durum og hjemmebagte pitabrød",items:[
+  ["115","Durum Kebab","tomat, kebab, dressing, salat, agurk",80],
+  ["119","Durum Kylling","tomat, kylling, dressing, salat, agurk",80],
+  ["120","Durum Skinke","tomat, skinke, dressing, salat, agurk",80],
+  ["121","Durum Falafel","tomat, dressing, falafel, salat, agurk",80],
+  ["122","Durum Mix — kebab & kylling","tomat, kebab, kylling, dressing, salat, agurk",90],
+  ["123","Durum Kebab, kylling & pommes","tomat, kebab, kylling, pommes frites, dressing, salat, agurk",95],
+  ["91","Pitabrød Kebab","kebab, dressing, salat",47],
+  ["95","Pitabrød Kylling","kylling, dressing, salat",47],
+  ["96","Pitabrød Skinke","skinke, dressing, salat",47],
+  ["97","Pitabrød Falafel","dressing, falafel, salat",47],
+  ["98","Pitabrød Mix — kebab & kylling","kebab, kylling, dressing, salat",60],
+  ["99","Hjemmelavet pitabrød Kebab","tomat, kebab, dressing, salat, agurk",80],
+  ["103","Hjemmelavet pitabrød Kylling","tomat, kylling, dressing, salat, agurk",80],
+  ["104","Hjemmelavet pitabrød Skinke","tomat, skinke, dressing, salat, agurk",80],
+  ["105","Hjemmelavet pitabrød Falafel","tomat, dressing, falafel, salat, agurk",80],
+  ["106","Hjemmelavet pitabrød Mix","tomat, kebab, kylling, dressing, salat, agurk",90]
+ ]},
+ {cat:"Sandwich",note:"Hjemmelavet brød",items:[
+  ["107","Sandwich Kebab","tomat, ost, kebab, dressing, salat, agurk",80],
+  ["111","Sandwich Kylling","tomat, ost, kylling, dressing, salat, agurk",80],
+  ["112","Sandwich Skinke","tomat, ost, skinke, dressing, salat, agurk",80],
+  ["113","Sandwich Falafel","tomat, ost, dressing, falafel, salat, agurk",80],
+  ["114","Sandwich Mix — kebab & kylling","tomat, ost, kebab, kylling, dressing, salat, agurk",90]
+ ]},
+ {cat:"A la carte & grill",note:"",items:[
+  ["64","Kebab Ret","med tilbehør",110],
+  ["65","Kyllingstrimler Ret","med tilbehør",110],
+  ["66","Græsk Bøf (400 g)","med tilbehør",150],
+  ["68","Hakkebøf (200 g)","med bløde løg",110],
+  ["69","Chicken Nuggets","12 stk., pommes frites, salatmayonnaise",110],
+  ["70","½ Grillkylling","remoulade, syltede agurker",110],
+  ["71","Fiskefilet","2 stk., remoulade, citron",110],
+  ["72","Indbagte Rejer","10 stk., hvidløgsdressing",110]
+ ]},
+ {cat:"Pasta",note:"Frisk fettuccine",items:[
+  ["85","Fettuccine","champignon, kylling, karryflødesauce",90],
+  ["86","Fettuccine","kødsauce",80],
+  ["87","Fettuccine","bacon, æg, flødesauce",80],
+  ["88","Fettuccine","champignon, kebab, løg, kylling, flødesauce",90],
+  ["89","Fettuccine","champignon, kebab, løg, gorgonzola, flødesauce",90]
+ ]},
+ {cat:"Salater",note:"",items:[
+  ["124","Kebabsalat","tomat, løg, dressing, agurk",70],
+  ["127","Kyllingsalat","tomat, løg, dressing, agurk",70],
+  ["128","Skinkesalat","tomat, løg, dressing, agurk",70],
+  ["129","Græsk salat","tomat, løg, dressing, agurk",70]
+ ]},
+ {cat:"Forretter & snacks",note:"",items:[
+  ["81","Kebab Box","pommes frites, salat",65],
+  ["82","Hjemmelavet hvidløgsbrød","ost, hvidløgsolie",55],
+  ["83","Nachos","oliven, kylling, dressing, jalapeños, tacosauce, guacamole, cheddar",74],
+  ["84","Snackmix","chili cheese, nuggets, indbagte rejer, løgringe — 3 stk. af hver, hvidløgsdressing",74],
+  ["133","Kartoffelbåde (stor)","med tilbehør",47],
+  ["134","Tykke pommes frites (stor)","med tilbehør",47]
+ ]},
+ {cat:"Børnemenu",note:"Til de små konger og dronninger",items:[
+  ["135","Superman","tomat, ost, skinke",75],
+  ["136","Batman","tomat, ost, kødsauce",75],
+  ["137","Spiderman","tomat, ost, kebab, dressing, salat",80],
+  ["138","Barbie","tomat, ost, pepperoni",75],
+  ["139","Fiskefilet","1 stk., pommes frites, remoulade",80],
+  ["140","Chicken Dipper","7 stk., pommes frites, remoulade",80],
+  ["141","Fettuccine","kødsauce",75]
+ ]},
+ {cat:"Drikkevarer",note:"",items:[
+  ["","Sodavand 0,5 l","",27],
+  ["","Coca-Cola 0,33 l","",17],
+  ["","Fanta 0,33 l","",17],
+  ["","Cocio","",27],
+  ["","Øl","",27],
+  ["","Vin (flaske)","",129]
+ ]}
+];
+
+/* ================= RENDER MENU ================= */
+const menuList=document.getElementById('menuList');
+const catNav=document.getElementById('catNav');
+const slug=s=>s.toLowerCase().replace(/[^a-zæøå0-9]+/g,'-');
+
+MENU.forEach((c,i)=>{
+  const chip=document.createElement('button');
+  chip.className='cat-chip'+(i===0?' active':'');
+  chip.textContent=c.cat;
+  chip.onclick=()=>{document.getElementById('cat-'+slug(c.cat)).scrollIntoView({behavior:'smooth'});};
+  catNav.appendChild(chip);
+
+  const sec=document.createElement('div');
+  sec.className='menu-cat';
+  sec.id='cat-'+slug(c.cat);
+  sec.innerHTML='<h3>'+c.cat+'</h3>'+(c.note?'<p class="cat-note">'+c.note+'</p>':'')+
+    '<div class="menu-grid">'+c.items.map(d=>
+      '<div class="dish" data-search="'+(d[0]+' '+d[1]+' '+d[2]).toLowerCase()+'">'+
+      '<div><div class="d-name">'+(d[0]?'<span class="num">'+d[0]+'.</span>':'')+d[1]+'</div>'+
+      (d[2]?'<div class="d-desc">'+d[2]+'</div>':'')+'</div>'+
+      '<div class="d-price">'+d[3]+',-</div></div>').join('')+'</div>';
+  menuList.appendChild(sec);
+});
+
+/* active chip on scroll */
+const cats=[...document.querySelectorAll('.menu-cat')];
+const chips=[...document.querySelectorAll('.cat-chip')];
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){const i=cats.indexOf(e.target);
+    chips.forEach((c,j)=>c.classList.toggle('active',j===i));
+    chips[i].scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});}});
+},{rootMargin:'-30% 0px -60% 0px'});
+cats.forEach(c=>io.observe(c));
+
+/* search */
+document.getElementById('menuSearch').addEventListener('input',e=>{
+  const q=e.target.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  let any=false;
+  cats.forEach(sec=>{
+    let vis=0;
+    sec.querySelectorAll('.dish').forEach(d=>{
+      const hit=q.every(w=>d.dataset.search.includes(w));
+      d.style.display=hit?'':'none';
+      if(hit)vis++;
+    });
+    sec.style.display=vis?'':'none';
+    if(vis)any=true;
+  });
+  document.getElementById('menuEmpty').style.display=any?'none':'block';
+});
+
+/* ================= HOURS ================= */
+/* [åbn-minutter, luk-minutter] pr. ugedag, søndag=0 */
+const HOURS=[[720,1230],[720,1230],[720,1230],[720,1230],[720,1230],[720,1260],[720,1260]];
+const DAYS=['Søndag','Mandag','Tirsdag','Onsdag','Torsdag','Fredag','Lørdag'];
+const fmt=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const now=new Date(),today=now.getDay();
+
+const rows=[["Mandag – torsdag","12:00 – 20:30",[1,2,3,4].includes(today)],
+            ["Fredag – lørdag","12:00 – 21:00",[5,6].includes(today)],
+            ["Søndag","12:00 – 20:30",today===0]];
+document.getElementById('hoursTable').innerHTML=rows.map(r=>
+  '<div class="hours-row'+(r[2]?' today':'')+'"><span class="day">'+r[0]+(r[2]?' · i dag':'')+'</span><b>'+r[1]+'</b></div>').join('');
+
+/* open-now pill */
+const mins=now.getHours()*60+now.getMinutes();
+const [o,c]=HOURS[today];
+const open=mins>=o&&mins<c;
+document.getElementById('openText').textContent=open
+  ?'Åbent nu — lukker kl. '+fmt(c)
+  :(mins<o?'Åbner i dag kl. '+fmt(o):'Lukket — åbner i morgen kl. 12:00');
+document.getElementById('openDot').classList.toggle('closed',!open);
+
+document.getElementById('year').textContent=now.getFullYear();
+</script>
+</body>
+</html>
