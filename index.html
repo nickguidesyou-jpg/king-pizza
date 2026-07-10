@@ -3,123 +3,170 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>King Pizza Stenlille — Frisklavet pizza, kebab & burger | Stationsvej 4</title>
-<meta name="description" content="King Pizza i Stenlille — frisklavede pizzaer, durum, burgere og grillretter til afhentning. Stationsvej 4, 4295 Stenlille. Åbent alle dage fra kl. 12.">
+<title>King Pizza Stenlille — Byens pizzakonge 👑 | Stationsvej 4</title>
+<meta name="description" content="King Pizza i Stenlille — frisklavede pizzaer, durum, burgere og grillretter til afhentning. Stationsvej 4, lige ved stationen. Åbent alle dage fra kl. 12.">
 <style>
 :root{
-  --bg:#141210;
-  --bg2:#1d1a17;
-  --card:#242019;
-  --card-hi:#2c271f;
-  --line:#3a332a;
-  --text:#f2ece1;
-  --muted:#b3a894;
-  --red:#d43a2f;
-  --red-hi:#e8574c;
-  --gold:#e5b45a;
-  --gold-dim:#a97f35;
-  --green:#5fbf7a;
-  --radius:14px;
-  --font:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;
-  --serif:"Palatino","Georgia",serif;
+  --coal:#0e0b08;
+  --soot:#191410;
+  --panel:#211a14;
+  --panel-hi:#2a221a;
+  --line:#3b2f24;
+  --cream:#f6ecd9;
+  --muted:#bda88b;
+  --red:#d63b2a;
+  --red-deep:#a3241a;
+  --ember:#ff7a2f;
+  --gold:#eab54e;
+  --gold-deep:#b07f2c;
+  --basil:#7cb765;
+  --radius:16px;
+  --disp:"Futura-CondensedExtraBold","HelveticaNeue-CondensedBlack","Arial Narrow",Impact,"Arial Black",sans-serif;
+  --flavor:"Palatino","Georgia",serif;
+  --body:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6;-webkit-font-smoothing:antialiased}
-img{max-width:100%}
+body{background:var(--coal);color:var(--cream);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:var(--gold);text-decoration:none}
-h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.15}
-.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+.disp{font-family:var(--disp);font-weight:800;text-transform:uppercase;line-height:.92;letter-spacing:.01em}
+.flavor{font-family:var(--flavor);font-style:italic;font-weight:400;text-transform:none;letter-spacing:0}
 
-/* ---------- nav ---------- */
-nav{position:sticky;top:0;z-index:50;background:rgba(20,18,16,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav-inner{display:flex;align-items:center;justify-content:space-between;height:62px}
-.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:1.25rem;font-weight:700;color:var(--text);letter-spacing:.5px}
-.brand .crown{width:26px;height:26px;flex:0 0 auto}
-.nav-links{display:flex;gap:26px;align-items:center}
-.nav-links a{color:var(--muted);font-size:.92rem;font-weight:600;letter-spacing:.3px;transition:color .15s}
-.nav-links a:hover{color:var(--text)}
-.btn{display:inline-block;padding:11px 22px;border-radius:999px;font-weight:700;font-size:.95rem;letter-spacing:.3px;transition:transform .12s,box-shadow .12s;cursor:pointer;border:none}
-.btn-red{background:linear-gradient(135deg,var(--red),#b12a20);color:#fff;box-shadow:0 4px 18px rgba(212,58,47,.35)}
-.btn-red:hover{transform:translateY(-1px);box-shadow:0 6px 22px rgba(212,58,47,.5)}
-.btn-ghost{background:transparent;color:var(--text);border:1.5px solid var(--line)}
-.btn-ghost:hover{border-color:var(--gold-dim);color:var(--gold)}
-.nav-cta{padding:9px 18px;font-size:.88rem}
-@media(max-width:720px){.nav-links a:not(.btn){display:none}}
+/* ============ NAV ============ */
+nav{position:fixed;top:0;left:0;right:0;z-index:90;background:rgba(14,11,8,.85);backdrop-filter:blur(12px);border-bottom:1px solid rgba(59,47,36,.6)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--cream);font-family:var(--disp);font-weight:800;font-size:1.3rem;text-transform:uppercase;letter-spacing:.06em}
+.brand .crown{width:26px;height:26px}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-links a{color:var(--muted);font-size:.88rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;transition:color .15s}
+.nav-links a:hover{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 26px;border-radius:999px;font-weight:800;font-size:.95rem;letter-spacing:.04em;text-transform:uppercase;transition:transform .15s,box-shadow .15s,filter .15s;cursor:pointer;border:none;font-family:var(--body)}
+.btn-fire{background:linear-gradient(120deg,var(--red-deep),var(--red) 45%,var(--ember));color:#fff;box-shadow:0 6px 26px rgba(255,122,47,.35)}
+.btn-fire:hover{transform:translateY(-2px);box-shadow:0 10px 34px rgba(255,122,47,.5);filter:brightness(1.06)}
+.btn-ghost{background:transparent;color:var(--cream);border:2px solid var(--line)}
+.btn-ghost:hover{border-color:var(--gold-deep);color:var(--gold)}
+.btn-gold{background:linear-gradient(120deg,var(--gold-deep),var(--gold));color:#241a0c;box-shadow:0 6px 26px rgba(234,181,78,.3)}
+.btn-gold:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.nav-cta{padding:10px 20px;font-size:.82rem}
+@media(max-width:760px){.nav-links a:not(.btn){display:none}}
 
-/* ---------- hero ---------- */
-header{position:relative;overflow:hidden;background:
-  radial-gradient(1000px 500px at 75% -10%,rgba(212,58,47,.16),transparent 60%),
-  radial-gradient(700px 400px at 15% 110%,rgba(229,180,90,.10),transparent 60%),
-  var(--bg2)}
-.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:84px 0 90px}
-.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(229,180,90,.12);border:1px solid rgba(229,180,90,.35);color:var(--gold);font-size:.8rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:7px 16px;border-radius:999px;margin-bottom:22px}
-.hero h1{font-size:clamp(2.4rem,5.5vw,3.9rem);margin-bottom:18px}
-.hero h1 em{font-style:normal;color:var(--gold)}
-.hero p.lead{color:var(--muted);font-size:1.12rem;max-width:46ch;margin-bottom:32px}
-.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:34px}
-.open-pill{display:inline-flex;align-items:center;gap:9px;font-size:.92rem;color:var(--muted);background:var(--card);border:1px solid var(--line);padding:9px 18px;border-radius:999px}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
-.dot.closed{background:var(--red-hi);box-shadow:0 0 8px var(--red-hi)}
-.hero-art{display:flex;justify-content:center}
-.hero-art svg{width:min(360px,100%);height:auto;filter:drop-shadow(0 24px 50px rgba(0,0,0,.5))}
-@media(max-width:820px){.hero{grid-template-columns:1fr;padding:56px 0 60px;text-align:center}.hero p.lead{margin:0 auto 30px}.hero-ctas{justify-content:center}.hero-art{order:-1}.hero-art svg{width:200px}}
+/* ============ HERO ============ */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;background:
+ radial-gradient(1200px 700px at 80% 115%,rgba(255,122,47,.20),transparent 60%),
+ radial-gradient(900px 500px at 10% -20%,rgba(214,59,42,.14),transparent 60%),
+ var(--coal)}
+#embers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;padding-top:110px;padding-bottom:140px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(234,181,78,.1);border:1px solid rgba(234,181,78,.4);color:var(--gold);font-size:.78rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;padding:8px 18px;border-radius:999px;margin-bottom:26px}
+.hero h1{font-size:clamp(3.6rem,11vw,8.2rem);color:var(--cream);text-shadow:0 10px 60px rgba(0,0,0,.6)}
+.hero h1 .fire-word{background:linear-gradient(100deg,var(--gold) 10%,var(--ember) 55%,var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .flavor-line{font-family:var(--flavor);font-style:italic;font-size:clamp(1.15rem,2.6vw,1.6rem);color:var(--gold);margin:18px 0 14px}
+.hero p.lead{color:var(--muted);font-size:1.08rem;max-width:44ch;margin-bottom:34px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:30px}
+.open-pill{display:inline-flex;align-items:center;gap:9px;font-size:.9rem;color:var(--muted);background:rgba(33,26,20,.8);border:1px solid var(--line);padding:9px 18px;border-radius:999px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--basil);box-shadow:0 0 10px var(--basil)}
+.dot.closed{background:var(--ember);box-shadow:0 0 10px var(--ember)}
+.hero-art{position:relative;display:flex;justify-content:center;align-items:center}
+.hero-art .pizza-spin{width:min(430px,90%);height:auto;filter:drop-shadow(0 30px 70px rgba(0,0,0,.65));animation:spin 90s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-art .crown-float{position:absolute;top:-8%;left:50%;transform:translateX(-50%);width:130px;filter:drop-shadow(0 12px 30px rgba(234,181,78,.35));animation:bob 5s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-14px)}}
+@media(max-width:860px){
+ .hero-inner{grid-template-columns:1fr;text-align:center;padding-top:120px;padding-bottom:150px}
+ .hero p.lead{margin:0 auto 30px}.hero-ctas{justify-content:center}
+ .hero-art{order:-1;margin-bottom:8px}.hero-art .pizza-spin{width:min(240px,62vw)}
+ .hero-art .crown-float{width:84px}
+}
 
-/* ---------- info strip ---------- */
-.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg)}
-.strip-inner{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line)}
-.strip-cell{background:var(--bg);padding:22px 26px;display:flex;gap:14px;align-items:center}
-.strip-cell .ico{font-size:1.5rem}
-.strip-cell b{display:block;font-size:.95rem}
-.strip-cell span{color:var(--muted);font-size:.85rem}
-@media(max-width:720px){.strip-inner{grid-template-columns:1fr}}
+/* ============ TICKER ============ */
+.ticker{position:absolute;bottom:0;left:0;right:0;z-index:3;background:linear-gradient(90deg,var(--red-deep),var(--red) 50%,var(--red-deep));border-top:2px solid rgba(0,0,0,.25);overflow:hidden;padding:13px 0;transform:rotate(-1.2deg) scale(1.03);transform-origin:center}
+.ticker-track{display:flex;gap:0;width:max-content;animation:ticker 40s linear infinite}
+@keyframes ticker{to{transform:translateX(-50%)}}
+.ticker span{color:#fff;font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:1rem;letter-spacing:.1em;padding:0 22px;white-space:nowrap}
+.ticker b{color:var(--gold)}
+.ticker-mid{position:static;transform:rotate(-1.2deg);margin:60px 0 0;background:linear-gradient(90deg,#1c1610,#241c14 50%,#1c1610);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ticker-mid span{color:var(--muted)}
 
-/* ---------- sections ---------- */
-section{padding:76px 0}
-.sec-head{text-align:center;margin-bottom:44px}
-.sec-head .kicker{color:var(--gold);font-size:.8rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;display:block;margin-bottom:10px}
-.sec-head h2{font-size:clamp(1.8rem,3.5vw,2.5rem)}
-.sec-head p{color:var(--muted);max-width:56ch;margin:12px auto 0}
+/* ============ SECTIONS ============ */
+section{padding:96px 0;position:relative}
+.sec-head{text-align:center;margin-bottom:52px}
+.sec-head .kicker{color:var(--ember);font-size:.78rem;font-weight:800;letter-spacing:.3em;text-transform:uppercase;display:block;margin-bottom:12px}
+.sec-head h2{font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:clamp(2.2rem,5.5vw,3.6rem);line-height:.95}
+.sec-head h2 em{font-family:var(--flavor);font-style:italic;text-transform:none;color:var(--gold);font-weight:400}
+.sec-head p{color:var(--muted);max-width:58ch;margin:16px auto 0}
 
-/* ---------- menu ---------- */
-#menu{background:var(--bg2)}
-.menu-tools{position:sticky;top:62px;z-index:40;background:var(--bg2);padding:12px 0 14px;margin-bottom:30px;border-bottom:1px solid var(--line)}
-.menu-search{width:100%;max-width:420px;display:block;margin:0 auto 14px;background:var(--card);border:1px solid var(--line);color:var(--text);font:inherit;font-size:.95rem;padding:11px 18px;border-radius:999px;outline:none}
-.menu-search:focus{border-color:var(--gold-dim)}
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+
+/* ============ FAVORITTER ============ */
+#favoritter{background:var(--soot)}
+.fav-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:900px){.fav-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.fav-grid{grid-template-columns:1fr}}
+.fav{position:relative;background:linear-gradient(160deg,var(--panel),var(--panel-hi));border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px 24px;overflow:hidden;transition:transform .2s ease,border-color .2s,box-shadow .2s}
+.fav:hover{transform:translateY(-6px);border-color:var(--gold-deep);box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 0 1px rgba(234,181,78,.15)}
+.fav .fav-flame{position:absolute;top:-40px;right:-40px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,rgba(255,122,47,.22),transparent 70%);pointer-events:none}
+.fav .fav-tag{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);background:rgba(234,181,78,.1);border:1px solid rgba(234,181,78,.35);padding:4px 12px;border-radius:999px;margin-bottom:16px}
+.fav h3{font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:1.6rem;margin-bottom:8px}
+.fav p{color:var(--muted);font-size:.9rem;min-height:3.4em}
+.fav .fav-foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}
+.fav .price{font-family:var(--disp);font-weight:800;font-size:1.7rem;color:var(--gold)}
+.fav .price small{font-size:.9rem;color:var(--muted);font-family:var(--body);font-weight:600}
+.fav .num-badge{font-size:.8rem;color:var(--muted);font-weight:700}
+
+/* ============ ROULETTE ============ */
+#roulette{background:radial-gradient(900px 480px at 50% 0%,rgba(214,59,42,.16),transparent 65%),var(--coal);text-align:center}
+.wheel-box{max-width:660px;margin:0 auto;background:linear-gradient(170deg,var(--panel),#1a130d);border:1px solid var(--line);border-radius:24px;padding:52px 34px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.wheel-display{font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:clamp(1.7rem,4.5vw,2.7rem);line-height:1;min-height:2.2em;display:flex;flex-direction:column;justify-content:center;color:var(--cream);margin:26px 0 8px}
+.wheel-display.rolling{color:var(--muted)}
+.wheel-display .picked{background:linear-gradient(100deg,var(--gold),var(--ember));-webkit-background-clip:text;background-clip:text;color:transparent}
+.wheel-sub{color:var(--muted);font-size:.95rem;min-height:3em;max-width:44ch;margin:0 auto 26px}
+.wheel-price{font-family:var(--disp);font-weight:800;font-size:1.5rem;color:var(--gold);margin-bottom:6px;min-height:1.2em}
+.wheel-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+@keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-7deg)}40%{transform:rotate(6deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(3deg)}}
+.wheel-crown{width:74px;margin:0 auto;display:block}
+.wheel-crown.spin{animation:shake .6s ease-in-out infinite}
+
+/* ============ WHY / STATS ============ */
+#hvorfor .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:860px){#hvorfor .stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:30px 22px;text-align:center}
+.stat .n{font-family:var(--disp);font-weight:800;font-size:clamp(2.2rem,4.5vw,3.2rem);line-height:1;background:linear-gradient(110deg,var(--gold),var(--ember));-webkit-background-clip:text;background-clip:text;color:transparent;display:block;margin-bottom:10px}
+.stat b{display:block;font-size:.98rem;margin-bottom:4px}
+.stat span{color:var(--muted);font-size:.84rem;display:block;line-height:1.45}
+
+/* ============ MENU ============ */
+#menu{background:var(--soot)}
+.menu-tools{position:sticky;top:64px;z-index:40;background:rgba(25,20,16,.94);backdrop-filter:blur(10px);padding:14px 0;margin-bottom:34px;border-bottom:1px solid var(--line)}
+.menu-search{width:100%;max-width:440px;display:block;margin:0 auto 12px;background:var(--panel);border:1px solid var(--line);color:var(--cream);font:inherit;font-size:.95rem;padding:12px 20px;border-radius:999px;outline:none;transition:border-color .15s}
+.menu-search:focus{border-color:var(--gold-deep)}
 .menu-search::placeholder{color:var(--muted)}
 .cat-nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;justify-content:safe center}
 .cat-nav::-webkit-scrollbar{display:none}
-.cat-chip{flex:0 0 auto;background:var(--card);border:1px solid var(--line);color:var(--muted);font:inherit;font-size:.84rem;font-weight:600;padding:8px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:all .15s}
-.cat-chip:hover{color:var(--text);border-color:var(--gold-dim)}
-.cat-chip.active{background:var(--red);border-color:var(--red);color:#fff}
-.menu-cat{margin-bottom:46px;scroll-margin-top:190px}
-.menu-cat h3{font-size:1.45rem;margin-bottom:4px;color:var(--gold)}
-.menu-cat .cat-note{color:var(--muted);font-size:.88rem;margin-bottom:18px}
+.cat-chip{flex:0 0 auto;background:var(--panel);border:1px solid var(--line);color:var(--muted);font:inherit;font-size:.82rem;font-weight:700;letter-spacing:.03em;padding:8px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:all .15s}
+.cat-chip:hover{color:var(--cream);border-color:var(--gold-deep)}
+.cat-chip.active{background:linear-gradient(120deg,var(--red-deep),var(--red));border-color:var(--red);color:#fff}
+.menu-cat{margin-bottom:50px;scroll-margin-top:200px}
+.menu-cat h3{font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:1.8rem;color:var(--gold);margin-bottom:4px}
+.menu-cat .cat-note{color:var(--muted);font-size:.88rem;margin-bottom:20px;font-family:var(--flavor);font-style:italic}
 .menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:720px){.menu-grid{grid-template-columns:1fr}}
-.dish{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;display:flex;justify-content:space-between;gap:14px;transition:border-color .15s,background .15s}
-.dish:hover{border-color:var(--gold-dim);background:var(--card-hi)}
+.dish{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;display:flex;justify-content:space-between;gap:14px;transition:border-color .15s,background .15s,transform .15s}
+.dish:hover{border-color:var(--gold-deep);background:var(--panel-hi);transform:translateX(3px)}
 .dish .d-name{font-weight:700;font-size:.98rem}
-.dish .d-name .num{color:var(--gold-dim);font-weight:600;margin-right:7px;font-size:.85rem}
+.dish .d-name .num{color:var(--gold-deep);font-weight:700;margin-right:7px;font-size:.85rem}
 .dish .d-desc{color:var(--muted);font-size:.85rem;margin-top:3px}
-.dish .d-price{font-weight:700;color:var(--gold);white-space:nowrap;font-size:.98rem}
+.dish .d-price{font-family:var(--disp);font-weight:800;color:var(--gold);white-space:nowrap;font-size:1.15rem}
 .menu-empty{text-align:center;color:var(--muted);padding:40px 0;display:none}
 
-/* ---------- about ---------- */
-.about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-@media(max-width:820px){.about-grid{grid-template-columns:1fr}}
-.about-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;text-align:center}
-.about-card .big{font-size:2.2rem;margin-bottom:12px;display:block}
-.about-card h3{font-size:1.15rem;margin-bottom:8px}
-.about-card p{color:var(--muted);font-size:.92rem}
-
-/* ---------- hours & contact ---------- */
-#kontakt{background:var(--bg2)}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+/* ============ KONTAKT ============ */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
 @media(max-width:820px){.contact-grid{grid-template-columns:1fr}}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:32px}
-.panel h3{font-size:1.3rem;margin-bottom:20px;display:flex;align-items:center;gap:10px}
-.hours-row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px dashed var(--line);font-size:.96rem}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:34px}
+.panel h3{font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:1.4rem;margin-bottom:22px;color:var(--gold)}
+.hours-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed var(--line);font-size:.96rem}
 .hours-row:last-child{border-bottom:none}
 .hours-row .day{color:var(--muted)}
 .hours-row.today{color:var(--gold);font-weight:700}
@@ -127,19 +174,32 @@ section{padding:76px 0}
 .contact-line{display:flex;gap:14px;align-items:flex-start;padding:12px 0;font-size:.96rem}
 .contact-line .ico{font-size:1.2rem;flex:0 0 auto}
 .contact-line span{color:var(--muted);display:block;font-size:.85rem}
-.map-link{display:inline-block;margin-top:16px}
+.map-link{margin-top:18px}
 
-/* ---------- order cta ---------- */
-.order-banner{background:linear-gradient(135deg,#8f1f16,var(--red) 55%,#e0663a);border-radius:20px;padding:52px 40px;text-align:center;box-shadow:0 20px 60px rgba(212,58,47,.25)}
-.order-banner h2{font-size:clamp(1.6rem,3vw,2.2rem);color:#fff;margin-bottom:10px}
-.order-banner p{color:rgba(255,255,255,.85);margin-bottom:26px}
-.order-banner .btn{background:#fff;color:var(--red);box-shadow:0 4px 18px rgba(0,0,0,.25)}
-.order-banner .btn:hover{transform:translateY(-1px)}
+/* ============ ORDER BANNER ============ */
+.order-banner{position:relative;overflow:hidden;background:linear-gradient(120deg,#7d160e,var(--red) 45%,var(--ember));border-radius:26px;padding:64px 44px;text-align:center;box-shadow:0 30px 80px rgba(214,59,42,.3)}
+.order-banner h2{font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:clamp(1.9rem,4.5vw,3rem);color:#fff;margin-bottom:12px;line-height:.95}
+.order-banner p{color:rgba(255,255,255,.88);margin-bottom:30px;font-size:1.05rem}
+.order-banner .btn{background:#fff;color:var(--red-deep);box-shadow:0 8px 26px rgba(0,0,0,.3)}
+.order-banner .btn:hover{transform:translateY(-2px)}
+.order-banner .glow{position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.14),transparent 70%);top:-160px;right:-100px;pointer-events:none}
 
-/* ---------- footer ---------- */
-footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:.85rem}
+/* ============ FOOTER ============ */
+footer{border-top:1px solid var(--line);padding:40px 0 110px;color:var(--muted);font-size:.85rem}
 .foot-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
-.foot-inner .brand{font-size:1.05rem}
+@media(min-width:761px){footer{padding-bottom:40px}}
+
+/* ============ STICKY MOBILE CTA ============ */
+.sticky-cta{position:fixed;left:14px;right:14px;bottom:14px;z-index:80;display:none}
+.sticky-cta a{display:flex;justify-content:center;width:100%;box-shadow:0 10px 34px rgba(0,0,0,.55)}
+@media(max-width:760px){.sticky-cta{display:block}}
+
+/* ============ MOTION SAFETY ============ */
+@media(prefers-reduced-motion:reduce){
+ *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ html{scroll-behavior:auto}
+ .rv{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
@@ -147,82 +207,139 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
 <nav>
   <div class="wrap nav-inner">
     <a href="#top" class="brand">
-      <svg class="crown" viewBox="0 0 24 24" fill="none"><path d="M3 8l4 4 5-6 5 6 4-4v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8z" fill="#e5b45a"/><circle cx="3" cy="7" r="1.6" fill="#e5b45a"/><circle cx="12" cy="5" r="1.6" fill="#e5b45a"/><circle cx="21" cy="7" r="1.6" fill="#e5b45a"/></svg>
+      <svg class="crown" viewBox="0 0 24 24" fill="none"><path d="M3 8l4 4 5-6 5 6 4-4v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8z" fill="#eab54e"/><circle cx="3" cy="7" r="1.6" fill="#eab54e"/><circle cx="12" cy="5" r="1.6" fill="#eab54e"/><circle cx="21" cy="7" r="1.6" fill="#eab54e"/></svg>
       King Pizza
     </a>
     <div class="nav-links">
+      <a href="#favoritter">Favoritter</a>
       <a href="#menu">Menukort</a>
-      <a href="#om">Om os</a>
-      <a href="#kontakt">Åbningstider & kontakt</a>
-      <a class="btn btn-red nav-cta" href="https://www.meal4u.dk/restaurants/4295-stenlille/797/king-pizza" target="_blank" rel="noopener">Bestil online</a>
+      <a href="#roulette">Pizza-hjulet</a>
+      <a href="#kontakt">Kontakt</a>
+      <a class="btn btn-fire nav-cta" href="https://www.meal4u.dk/restaurants/4295-stenlille/797/king-pizza" target="_blank" rel="noopener">Bestil</a>
     </div>
   </div>
 </nav>
 
-<header id="top">
-  <div class="wrap hero">
+<header class="hero" id="top">
+  <canvas id="embers"></canvas>
+  <div class="wrap hero-inner">
     <div>
-      <span class="hero-badge">👑 Stenlilles pizzakonge</span>
-      <h1>Frisklavet pizza,<br>bagt med <em>kærlighed</em></h1>
-      <p class="lead">Sprøde bunde, friske råvarer og generøst fyld — pizza, durum, burgere og grillretter klar til afhentning på Stationsvej, lige ved stationen i Stenlille.</p>
+      <span class="hero-badge">👑 Stationsvej 4 · Stenlille</span>
+      <h1 class="disp">Byens<br><span class="fire-word">pizza&shy;konge</span></h1>
+      <p class="flavor-line">— frisklavet, friskbagt &amp; fyldt med kærlighed</p>
+      <p class="lead">Over 100 retter bagt og grillet fra bunden: sprøde pizzaer, hjemmerullede durum, saftige burgere. Bestil online — så står maden klar, når du henter den.</p>
       <div class="hero-ctas">
-        <a class="btn btn-red" href="https://www.meal4u.dk/restaurants/4295-stenlille/797/king-pizza" target="_blank" rel="noopener">Bestil online nu</a>
+        <a class="btn btn-fire" href="https://www.meal4u.dk/restaurants/4295-stenlille/797/king-pizza" target="_blank" rel="noopener">🔥 Bestil online nu</a>
         <a class="btn btn-ghost" href="#menu">Se menukortet</a>
       </div>
-      <span class="open-pill" id="openPill"><span class="dot" id="openDot"></span><span id="openText">Åbent i dag 12:00–20:30</span></span>
+      <span class="open-pill"><span class="dot" id="openDot"></span><span id="openText">Åbent i dag 12:00–20:30</span></span>
     </div>
     <div class="hero-art">
-      <svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <svg class="crown-float" viewBox="0 0 100 62" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M8 16 L28 34 L50 8 L72 34 L92 16 L84 54 L16 54 Z" fill="#eab54e" stroke="#b07f2c" stroke-width="4" stroke-linejoin="round"/>
+        <circle cx="8" cy="12" r="6" fill="#eab54e" stroke="#b07f2c" stroke-width="4"/>
+        <circle cx="50" cy="6" r="6" fill="#eab54e" stroke="#b07f2c" stroke-width="4"/>
+        <circle cx="92" cy="12" r="6" fill="#eab54e" stroke="#b07f2c" stroke-width="4"/>
+      </svg>
+      <svg class="pizza-spin" viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
-          <radialGradient id="crust" cx="50%" cy="45%" r="55%">
-            <stop offset="0%" stop-color="#f0c169"/><stop offset="78%" stop-color="#e3a94f"/><stop offset="100%" stop-color="#b97a2e"/>
+          <radialGradient id="crust" cx="50%" cy="50%" r="52%">
+            <stop offset="0%" stop-color="#f0c169"/><stop offset="80%" stop-color="#e3a94f"/><stop offset="100%" stop-color="#a96b24"/>
           </radialGradient>
-          <radialGradient id="sauce" cx="50%" cy="45%" r="52%">
+          <radialGradient id="sauce" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stop-color="#e05a37"/><stop offset="100%" stop-color="#c23a24"/>
           </radialGradient>
-          <radialGradient id="cheese" cx="50%" cy="45%" r="52%">
+          <radialGradient id="cheese" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stop-color="#f7dd8f"/><stop offset="100%" stop-color="#eec25d"/>
           </radialGradient>
         </defs>
-        <circle cx="160" cy="170" r="138" fill="url(#crust)"/>
-        <circle cx="160" cy="170" r="118" fill="url(#sauce)"/>
-        <circle cx="160" cy="170" r="110" fill="url(#cheese)"/>
-        <g fill="#d43a2f">
-          <circle cx="120" cy="130" r="17"/><circle cx="205" cy="120" r="17"/><circle cx="160" cy="185" r="17"/>
-          <circle cx="103" cy="205" r="17"/><circle cx="222" cy="205" r="17"/><circle cx="160" cy="252" r="14"/>
+        <circle cx="160" cy="160" r="150" fill="url(#crust)"/>
+        <circle cx="160" cy="160" r="127" fill="url(#sauce)"/>
+        <circle cx="160" cy="160" r="119" fill="url(#cheese)"/>
+        <g fill="#d63b2a">
+          <circle cx="118" cy="112" r="19"/><circle cx="212" cy="104" r="19"/><circle cx="160" cy="178" r="19"/>
+          <circle cx="98" cy="196" r="19"/><circle cx="226" cy="198" r="19"/><circle cx="160" cy="252" r="16"/>
         </g>
-        <g fill="#b12a20" opacity=".55">
-          <circle cx="115" cy="126" r="5"/><circle cx="210" cy="116" r="5"/><circle cx="165" cy="181" r="5"/>
-          <circle cx="98" cy="201" r="5"/><circle cx="227" cy="201" r="5"/>
+        <g fill="#a3241a" opacity=".5">
+          <circle cx="112" cy="107" r="6"/><circle cx="218" cy="99" r="6"/><circle cx="166" cy="173" r="6"/>
+          <circle cx="92" cy="191" r="6"/><circle cx="232" cy="193" r="6"/>
         </g>
         <g fill="#3d7a3d">
-          <path d="M140 150c6-8 16-8 20 0-8 4-14 4-20 0z"/><path d="M188 165c6-8 16-8 20 0-8 4-14 4-20 0z"/>
-          <path d="M120 235c6-8 16-8 20 0-8 4-14 4-20 0z"/><path d="M195 240c6-8 16-8 20 0-8 4-14 4-20 0z"/>
-        </g>
-        <g transform="translate(160 34)">
-          <path d="M-46 6 L-30 24 L0 -8 L30 24 L46 6 L40 46 L-40 46 Z" fill="#e5b45a" stroke="#a97f35" stroke-width="3" stroke-linejoin="round"/>
-          <circle cx="-46" cy="2" r="7" fill="#e5b45a" stroke="#a97f35" stroke-width="3"/>
-          <circle cx="0" cy="-12" r="7" fill="#e5b45a" stroke="#a97f35" stroke-width="3"/>
-          <circle cx="46" cy="2" r="7" fill="#e5b45a" stroke="#a97f35" stroke-width="3"/>
+          <path d="M138 140c7-9 18-9 22 0-9 5-15 5-22 0z"/><path d="M192 152c7-9 18-9 22 0-9 5-15 5-22 0z"/>
+          <path d="M118 240c7-9 18-9 22 0-9 5-15 5-22 0z"/><path d="M196 236c7-9 18-9 22 0-9 5-15 5-22 0z"/>
+          <path d="M150 96c7-9 18-9 22 0-9 5-15 5-22 0z"/>
         </g>
       </svg>
     </div>
   </div>
-  <div class="strip">
-    <div class="wrap strip-inner">
-      <div class="strip-cell"><span class="ico">📍</span><div><b>Stationsvej 4, 4295 Stenlille</b><span>Lige ved Stenlille Station</span></div></div>
-      <div class="strip-cell"><span class="ico">🕐</span><div><b>Åbent alle dage fra kl. 12</b><span>Man–tors & søn til 20:30 · fre–lør til 21:00</span></div></div>
-      <div class="strip-cell"><span class="ico">🥡</span><div><b>Takeaway & afhentning</b><span>Bestil online — maden er klar når du kommer</span></div></div>
+  <div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
+</header>
+
+<section id="favoritter">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kicker">Kongens favoritter</span>
+      <h2>Dem alle taler om <em>i Stenlille</em></h2>
+      <p>Seks retter der har gjort King Pizza til byens konge. Bestil dem online — de bages først, når du bestiller.</p>
+    </div>
+    <div class="fav-grid">
+      <div class="fav rv"><span class="fav-flame"></span><span class="fav-tag">👑 Byens egen</span><h3>Stenlille Special</h3><p>Champignon, kebab, løg, pommes frites og dressing — hele Stenlille på én bund.</p><div class="fav-foot"><span class="price">110<small> kr</small></span><span class="num-badge">Nr. 17</span></div></div>
+      <div class="fav rv"><span class="fav-flame"></span><span class="fav-tag">🔥 Til de sultne</span><h3>Grill Pizza</h3><p>Bacon, kebab, kylling, paprika, chili og hvidløgsolie — grillens svar på et festfyrværkeri.</p><div class="fav-foot"><span class="price">110<small> kr</small></span><span class="num-badge">Nr. 21</span></div></div>
+      <div class="fav rv"><span class="fav-flame"></span><span class="fav-tag">🌯 Håndrullet</span><h3>Durum Mix</h3><p>Hjemmerullet durum med både kebab og kylling, frisk salat og dressing.</p><div class="fav-foot"><span class="price">90<small> kr</small></span><span class="num-badge">Nr. 122</span></div></div>
+      <div class="fav rv"><span class="fav-flame"></span><span class="fav-tag">🧀 Ostebomben</span><h3>Ost Pizza</h3><p>Gorgonzola, mozzarella og fetaost på tomatbund — tre oste, nul kompromis.</p><div class="fav-foot"><span class="price">90<small> kr</small></span><span class="num-badge">Nr. 19</span></div></div>
+      <div class="fav rv"><span class="fav-flame"></span><span class="fav-tag">🍔 200 g bøf</span><h3>Stenlille BBQ Burger</h3><p>Saftig bøf, BBQ-sauce, sprød salat og rødløg — byens burger med kongekrone.</p><div class="fav-foot"><span class="price">120<small> kr</small></span><span class="num-badge">Nr. 59</span></div></div>
+      <div class="fav rv"><span class="fav-flame"></span><span class="fav-tag">🌮 Med bid</span><h3>Mexicana</h3><p>Kebab, løg, jalapeños og tacosauce — for dig der kan lide varmen.</p><div class="fav-foot"><span class="price">104<small> kr</small></span><span class="num-badge">Nr. 39</span></div></div>
     </div>
   </div>
-</header>
+</section>
+
+<section id="roulette">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kicker">Kan du ikke vælge?</span>
+      <h2>Lad kongen <em>vælge for dig</em></h2>
+    </div>
+    <div class="wheel-box rv">
+      <svg class="wheel-crown" id="wheelCrown" viewBox="0 0 100 62" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M8 16 L28 34 L50 8 L72 34 L92 16 L84 54 L16 54 Z" fill="#eab54e" stroke="#b07f2c" stroke-width="4" stroke-linejoin="round"/>
+        <circle cx="8" cy="12" r="6" fill="#eab54e" stroke="#b07f2c" stroke-width="4"/>
+        <circle cx="50" cy="6" r="6" fill="#eab54e" stroke="#b07f2c" stroke-width="4"/>
+        <circle cx="92" cy="12" r="6" fill="#eab54e" stroke="#b07f2c" stroke-width="4"/>
+      </svg>
+      <div class="wheel-display" id="wheelDisplay"><span>Tryk på knappen —<br>kongen peger på en ret 👇</span></div>
+      <div class="wheel-price" id="wheelPrice"></div>
+      <p class="wheel-sub" id="wheelSub"></p>
+      <div class="wheel-actions">
+        <button class="btn btn-gold" id="spinBtn">👑 Lad kongen vælge</button>
+        <a class="btn btn-ghost" href="https://www.meal4u.dk/restaurants/4295-stenlille/797/king-pizza" target="_blank" rel="noopener" id="wheelOrder" hidden>Bestil den →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker ticker-mid" aria-hidden="true"><div class="ticker-track" id="tickerTrack2"></div></div>
+
+<section id="hvorfor">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kicker">Derfor vælger Stenlille kongen</span>
+      <h2>Frisk. Hjemmelavet. <em>Lige ved stationen.</em></h2>
+    </div>
+    <div class="stats">
+      <div class="stat rv"><span class="n">100+</span><b>Retter på kortet</b><span>Pizza, durum, burger, grill, pasta og børnemenu</span></div>
+      <div class="stat rv"><span class="n">0 min</span><b>Ventetid ved afhentning</b><span>Bestil og betal online — maden er klar, når du kommer</span></div>
+      <div class="stat rv"><span class="n">2 min</span><b>Fra Stenlille Station</b><span>Stationsvej 4 — hop af toget og hent aftensmaden</span></div>
+      <div class="stat rv"><span class="n">75,-</span><b>Pizza fra</b><span>Margherita 75 kr · børnemenu fra 75 kr</span></div>
+    </div>
+  </div>
+</section>
 
 <section id="menu">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="kicker">Menukort</span>
-      <h2>Der er noget for enhver smag</h2>
-      <p>Over 100 retter — klassiske og specielle pizzaer, indbagte, durum, burgere, pasta, salater og børnemenuer. Alle priser er afhentningspriser.</p>
+    <div class="sec-head rv">
+      <span class="kicker">Det fulde menukort</span>
+      <h2>Noget for <em>enhver smag</em></h2>
+      <p>Alle priser er afhentningspriser. Bestil online via Meal4U — med kort, Google Pay eller i appen.</p>
     </div>
     <div class="menu-tools">
       <input type="search" class="menu-search" id="menuSearch" placeholder="Søg i menuen — fx kebab, hawaii, durum …">
@@ -233,33 +350,18 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
   </div>
 </section>
 
-<section id="om">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="kicker">Om os</span>
-      <h2>Din lokale takeaway i Stenlille</h2>
-      <p>Hos King Pizza laver vi mad med god smag — hver dag, helt fra bunden.</p>
-    </div>
-    <div class="about-grid">
-      <div class="about-card"><span class="big">🍕</span><h3>Frisklavet hver dag</h3><p>Dejen hviler, saucen simrer og grøntsagerne snittes friske. Din pizza bages først, når du bestiller.</p></div>
-      <div class="about-card"><span class="big">🏠</span><h3>Hjemmelavet</h3><p>Hjemmebagte pitabrød, hjemmerullede durum og sandwich på eget brød — det kan smages.</p></div>
-      <div class="about-card"><span class="big">⚡</span><h3>Nem online bestilling</h3><p>Bestil og betal online via Meal4U — med kort, Google Pay eller i appen — og hent uden ventetid.</p></div>
-    </div>
-  </div>
-</section>
-
 <section id="kontakt">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head rv">
       <span class="kicker">Praktisk</span>
-      <h2>Åbningstider & kontakt</h2>
+      <h2>Åbningstider <em>&amp; kontakt</em></h2>
     </div>
     <div class="contact-grid">
-      <div class="panel">
+      <div class="panel rv">
         <h3>🕐 Åbningstider</h3>
         <div id="hoursTable"></div>
       </div>
-      <div class="panel">
+      <div class="panel rv">
         <h3>📍 Find os</h3>
         <div class="contact-line"><span class="ico">🏠</span><div><b>King Pizza</b><span>Stationsvej 4, 4295 Stenlille</span></div></div>
         <div class="contact-line"><span class="ico">🚆</span><div><b>Lige ved stationen</b><span>2 minutters gang fra Stenlille Station</span></div></div>
@@ -273,21 +375,24 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
 
 <section>
   <div class="wrap">
-    <div class="order-banner">
-      <h2>Sulten? Kongen har åbent 🍕👑</h2>
+    <div class="order-banner rv">
+      <span class="glow"></span>
+      <h2>Sulten?<br>Kongen har fyret op i ovnen</h2>
       <p>Bestil online nu — så står maden klar, når du henter den.</p>
-      <a class="btn" href="https://www.meal4u.dk/restaurants/4295-stenlille/797/king-pizza" target="_blank" rel="noopener">Bestil hos King Pizza</a>
+      <a class="btn" href="https://www.meal4u.dk/restaurants/4295-stenlille/797/king-pizza" target="_blank" rel="noopener">🍕 Bestil hos King Pizza</a>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap foot-inner">
-    <span class="brand">👑 King Pizza</span>
+    <span class="brand" style="font-size:1.05rem">👑 King Pizza</span>
     <span>Stationsvej 4 · 4295 Stenlille · CVR 45688429</span>
     <span>© <span id="year"></span> King Pizza Stenlille</span>
   </div>
 </footer>
+
+<div class="sticky-cta"><a class="btn btn-fire" href="https://www.meal4u.dk/restaurants/4295-stenlille/797/king-pizza" target="_blank" rel="noopener">🔥 Bestil online — klar ved afhentning</a></div>
 
 <script>
 /* ================= MENU DATA ================= */
@@ -427,19 +532,45 @@ const MENU=[
   ["","Vin (flaske)","",129]
  ]}
 ];
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ================= TICKER ================= */
+const tickerItems=["🍕 Margherita 75,-","🔥 Grill Pizza 110,-","🌯 Durum Mix 90,-","🍔 BBQ Burger 120,-","👑 Stenlille Special 110,-","🧀 Ost Pizza 90,-","🌮 Mexicana 104,-","🥙 Pitabrød fra 47,-","🍝 Fettuccine fra 80,-","🧒 Børnemenu fra 75,-"];
+const tickerHTML=tickerItems.map(t=>{const i=t.indexOf(' ');return '<span>'+t.slice(0,i)+' '+t.slice(i+1).replace(/([\d,]+-)$/,'<b>$1</b>')+'</span>';}).join('');
+document.getElementById('tickerTrack').innerHTML=tickerHTML+tickerHTML;
+document.getElementById('tickerTrack2').innerHTML=tickerHTML+tickerHTML;
+
+/* ================= EMBER CANVAS ================= */
+const cv=document.getElementById('embers');
+if(!reduceMotion){
+  const cx=cv.getContext('2d');let W,H,parts=[];
+  const resize=()=>{W=cv.width=cv.offsetWidth*devicePixelRatio;H=cv.height=cv.offsetHeight*devicePixelRatio;};
+  resize();addEventListener('resize',resize);
+  const N=Math.min(70,Math.floor(innerWidth/16));
+  for(let i=0;i<N;i++)parts.push({x:Math.random(),y:Math.random(),r:1+Math.random()*2.4,s:.0004+Math.random()*.0012,w:Math.random()*6.28,hue:Math.random()<.7?28:45});
+  (function tick(){
+    cx.clearRect(0,0,W,H);
+    for(const p of parts){
+      p.y-=p.s;p.w+=.02;
+      if(p.y<-.05){p.y=1.05;p.x=Math.random();}
+      const x=(p.x+Math.sin(p.w)*.012)*W,y=p.y*H,a=.35*(1-Math.abs(.5-p.y));
+      cx.beginPath();cx.arc(x,y,p.r*devicePixelRatio,0,6.28);
+      cx.fillStyle='hsla('+p.hue+',95%,60%,'+a+')';cx.fill();
+    }
+    requestAnimationFrame(tick);
+  })();
+}
 
 /* ================= RENDER MENU ================= */
 const menuList=document.getElementById('menuList');
 const catNav=document.getElementById('catNav');
 const slug=s=>s.toLowerCase().replace(/[^a-zæøå0-9]+/g,'-');
-
 MENU.forEach((c,i)=>{
   const chip=document.createElement('button');
   chip.className='cat-chip'+(i===0?' active':'');
   chip.textContent=c.cat;
-  chip.onclick=()=>{document.getElementById('cat-'+slug(c.cat)).scrollIntoView({behavior:'smooth'});};
+  chip.onclick=()=>{document.getElementById('cat-'+slug(c.cat)).scrollIntoView({behavior:reduceMotion?'auto':'smooth'});};
   catNav.appendChild(chip);
-
   const sec=document.createElement('div');
   sec.className='menu-cat';
   sec.id='cat-'+slug(c.cat);
@@ -458,7 +589,7 @@ const chips=[...document.querySelectorAll('.cat-chip')];
 const io=new IntersectionObserver(es=>{
   es.forEach(e=>{if(e.isIntersecting){const i=cats.indexOf(e.target);
     chips.forEach((c,j)=>c.classList.toggle('active',j===i));
-    chips[i].scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});}});
+    chips[i].scrollIntoView({block:'nearest',inline:'center',behavior:reduceMotion?'auto':'smooth'});}});
 },{rootMargin:'-30% 0px -60% 0px'});
 cats.forEach(c=>io.observe(c));
 
@@ -479,20 +610,58 @@ document.getElementById('menuSearch').addEventListener('input',e=>{
   document.getElementById('menuEmpty').style.display=any?'none':'block';
 });
 
-/* ================= HOURS ================= */
-/* [åbn-minutter, luk-minutter] pr. ugedag, søndag=0 */
+/* ================= SCROLL REVEAL ================= */
+const rvIO=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvIO.unobserve(e.target);}});
+},{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el=>rvIO.observe(el));
+
+/* ================= PIZZA ROULETTE ================= */
+const pizzaPool=MENU.filter(c=>c.cat.toLowerCase().includes('pizza')).flatMap(c=>c.items).filter(d=>d[0]);
+const wheelDisplay=document.getElementById('wheelDisplay');
+const wheelPrice=document.getElementById('wheelPrice');
+const wheelSub=document.getElementById('wheelSub');
+const wheelOrder=document.getElementById('wheelOrder');
+const wheelCrown=document.getElementById('wheelCrown');
+const spinBtn=document.getElementById('spinBtn');
+let spinning=false;
+spinBtn.addEventListener('click',()=>{
+  if(spinning)return;
+  spinning=true;
+  spinBtn.disabled=true;
+  wheelOrder.hidden=true;
+  wheelPrice.textContent='';wheelSub.textContent='';
+  wheelCrown.classList.add('spin');
+  wheelDisplay.classList.add('rolling');
+  const pick=pizzaPool[Math.floor(Math.random()*pizzaPool.length)];
+  let n=0;
+  const total=reduceMotion?1:22;
+  (function step(){
+    const d=n<total?pizzaPool[Math.floor(Math.random()*pizzaPool.length)]:pick;
+    wheelDisplay.innerHTML=n<total?('<span>'+d[1]+'</span>'):('<span class="picked">👑 '+pick[1]+'</span>');
+    if(n<total){n++;setTimeout(step,40+Math.pow(n,1.55)*4);}
+    else{
+      wheelDisplay.classList.remove('rolling');
+      wheelCrown.classList.remove('spin');
+      wheelPrice.textContent=pick[3]+' kr · nr. '+pick[0];
+      wheelSub.textContent=pick[2]?pick[2].charAt(0).toUpperCase()+pick[2].slice(1):'';
+      wheelOrder.hidden=false;
+      spinBtn.disabled=false;
+      spinBtn.textContent='👑 Spin igen';
+      spinning=false;
+    }
+  })();
+});
+
+/* ================= HOURS / OPEN ================= */
 const HOURS=[[720,1230],[720,1230],[720,1230],[720,1230],[720,1230],[720,1260],[720,1260]];
-const DAYS=['Søndag','Mandag','Tirsdag','Onsdag','Torsdag','Fredag','Lørdag'];
 const fmt=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 const now=new Date(),today=now.getDay();
-
 const rows=[["Mandag – torsdag","12:00 – 20:30",[1,2,3,4].includes(today)],
             ["Fredag – lørdag","12:00 – 21:00",[5,6].includes(today)],
             ["Søndag","12:00 – 20:30",today===0]];
 document.getElementById('hoursTable').innerHTML=rows.map(r=>
   '<div class="hours-row'+(r[2]?' today':'')+'"><span class="day">'+r[0]+(r[2]?' · i dag':'')+'</span><b>'+r[1]+'</b></div>').join('');
-
-/* open-now pill */
 const mins=now.getHours()*60+now.getMinutes();
 const [o,c]=HOURS[today];
 const open=mins>=o&&mins<c;
@@ -500,7 +669,6 @@ document.getElementById('openText').textContent=open
   ?'Åbent nu — lukker kl. '+fmt(c)
   :(mins<o?'Åbner i dag kl. '+fmt(o):'Lukket — åbner i morgen kl. 12:00');
 document.getElementById('openDot').classList.toggle('closed',!open);
-
 document.getElementById('year').textContent=now.getFullYear();
 </script>
 </body>
